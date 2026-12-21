@@ -94,13 +94,16 @@ body{
 }
 
 /* ── portfolio photo grid ── */
-.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:12px;overflow:hidden;}
-.pgrid a{display:block;overflow:hidden;position:relative;}
-.pgrid img{width:100%;display:block;transition:transform .4s;}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:210px 170px 170px;gap:8px;}
+.pgrid a{display:block;overflow:hidden;position:relative;border-radius:10px;}
+.pgrid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;}
 .pgrid a:hover img{transform:scale(1.05);}
-.pgrid a:nth-child(1){grid-column:span 2;height:220px;}
-.pgrid a:nth-child(1) img{height:100%;object-fit:cover;object-position:center;}
-.pgrid a:nth-child(2),.pgrid a:nth-child(3){height:auto;}
+/* 活動紀錄橫幅在上；左人像、右運動＋空間 */
+.pgrid a:nth-child(1){grid-column:1;grid-row:2 / 4;}
+.pgrid a:nth-child(2){grid-column:1 / 3;grid-row:1;}
+.pgrid a:nth-child(3){grid-column:2;grid-row:2;}
+.pgrid a:nth-child(4){grid-column:2;grid-row:3;}
+@media(min-width:600px){.pgrid{grid-template-rows:350px 230px 230px;}}
 .pgrid-label{
   position:absolute;bottom:0;left:0;right:0;
   background:linear-gradient(transparent,rgba(0,0,0,.6));
@@ -324,18 +327,10 @@ body{
 
   <div class="sec">— PORTFOLIO 作品集 —</div>
   <div class="pgrid">
-    <a href="portfolio/index.html">
-      <img src="portfolio/images/人像寫真__b_b_b1014/IMG_5469.jpg" alt="底片感街拍">
-      <div class="pgrid-label">底片感街拍</div>
-    </a>
-    <a href="portfolio/index.html">
-      <img src="portfolio/images/人像寫真__260427羽甄山棚__羽甄__第一套__修完/20260427-11 拷貝.jpg" alt="韓系寫真">
-      <div class="pgrid-label">韓系寫真</div>
-    </a>
-    <a href="portfolio/index.html">
-      <img src="portfolio/images/人像寫真__260510adora藏書閣__調色__修完的/20260510-1 拷貝.jpg" alt="主題創作寫真">
-      <div class="pgrid-label">主題創作寫真</div>
-    </a>
+    <a href="portfolio/index.html#/人像寫真"><img src="portfolio/images/人像寫真__260427羽甄山棚__羽甄__第一套__修完/20260427-11 拷貝.jpg" alt="人像寫真" style="object-position:50% 20%"><div class="pgrid-label">人像寫真</div></a>
+    <a href="portfolio/index.html#/活動紀錄"><img src="portfolio/images/活動紀錄__260821長榮航空廣告側拍/_DSC8596.jpg" alt="活動紀錄"><div class="pgrid-label">活動紀錄</div></a>
+    <a href="portfolio/index.html#/運動攝影"><img src="portfolio/images/運動攝影__籃球/_DSC5672.jpg" alt="運動攝影" style="object-position:50% 30%"><div class="pgrid-label">運動攝影</div></a>
+    <a href="portfolio/index.html#/空間攝影"><img src="portfolio/images/空間攝影__成品/1 jpg.jpg" alt="空間攝影"><div class="pgrid-label">空間攝影</div></a>
   </div>
 
   <div class="sec">— BOOKING 預約 —</div>
